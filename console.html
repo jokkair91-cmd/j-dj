@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0a0c0f">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=0.8, viewport-fit=cover"><script>/*jack-mobile*/(function(){var BIG=1,m=document.querySelector('meta[name=viewport]');if(!m)return;var z=0.8,c=m.content.indexOf('viewport-fit')>-1?',viewport-fit=cover':'';function land(){return window.matchMedia?matchMedia('(orientation: landscape)').matches:innerWidth>innerHeight}function f(){var a=screen.width,b=screen.height,p=Math.min(a,b),g=Math.max(a,b);if(p>=700)return;var L=land(),o=L?g:p,w=Math.round(o/z);if(BIG&&L)w=Math.max(w,1180);m.setAttribute('content','width='+w+',initial-scale='+(o/w).toFixed(3)+c);if(BIG)tip(!L)}function tip(show){var d=document.getElementById('jack-tourne');if(!show){if(d)d.remove();return}if(d||sessionStorage.getItem('jackTourneVu'))return;var go=function(){if(document.getElementById('jack-tourne')||!document.body)return;d=document.createElement('div');d.id='jack-tourne';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(5,5,9,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font:600 18px system-ui,sans-serif';d.innerHTML='<div style="font-size:64px;line-height:1">&#128241;&#8635;</div><div>Tourne ton t\u00e9l\u00e9phone<br>en mode horizontal</div><div style="font-weight:400;font-size:14px;opacity:.75">Cette appli a besoin de place : en horizontal, tu vois tout l\u2019\u00e9cran.</div><button style="margin-top:8px;padding:10px 18px;border-radius:10px;border:1px solid #555;background:#1b1b22;color:#fff;font-size:15px">Continuer quand m\u00eame</button>';d.querySelector('button').onclick=function(){sessionStorage.setItem('jackTourneVu','1');d.remove()};document.body.appendChild(d)};document.body?go():document.addEventListener('DOMContentLoaded',go)}f();addEventListener('orientationchange',function(){setTimeout(f,250)});if(window.matchMedia)matchMedia('(orientation: landscape)').addEventListener('change',function(){setTimeout(f,250)})})();</script>
 <title>J-DJ – table de mixage</title>
 <style>
 /* Chakra Petch – © 2018 The Chakra Petch Project Authors – SIL Open Font License 1.1 (texte complet en fin de fichier) – intégrée pour le mode hors ligne */
@@ -588,12 +588,13 @@ body.mt-open{overflow:hidden}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script data-jack-world-nav src="../jack-world-nav.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest"><script src="../jack-appli.js" defer></script>
+<link rel="stylesheet" href="raoul.css">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand" aria-label="J-DJ J22"><span class="slash" aria-hidden="true"></span><h1>J-DJ</h1><span class="j22">J22</span></div>
-    <div class="club" aria-hidden="true"><span class="slash2"></span>CLUB GRAPHITE<span class="slash2"></span></div>
+    <div class="brand" aria-label="J-DJ"><span class="slash" aria-hidden="true"></span><h1><img src="assets/logo/complet.webp" alt="J-DJ" width="1400" height="469"></h1><span class="j22">J22</span></div>
+    <div class="club" aria-hidden="true"><span class="slash2"></span>CABINE PRO<span class="slash2"></span></div>
     <button class="btn mt-btn" id="mtBtn" aria-controls="mt">Montage</button>
     <button class="btn proj-btn" id="projBtn" aria-haspopup="dialog" title="Projet de set : enregistré automatiquement">Projet : <b id="projName">Mon set</b> ▾</button>
     <label class="btn add-top">+ Ajouter des morceaux<input type="file" accept="audio/*,.mp3,.wav" multiple id="plAddTop"></label>
@@ -1089,7 +1090,7 @@ const jogSVG = id => `<svg viewBox="0 0 200 200" aria-hidden="true">
     <path class="sheen" d="M100 100 L100 13 A87 87 0 0 1 161.5 38.5 Z"/>
     <rect class="mark" x="97.5" y="15" width="5" height="16" rx="2"/>
     <circle class="label" cx="100" cy="100" r="31"/>
-    <text class="label-t" x="100" y="104" text-anchor="middle">J22</text>
+    <text class="label-t" x="100" y="104" text-anchor="middle">J22</text><image class="raoul-rondelle" href="assets/logo/embleme.webp" x="70" y="70" width="60" height="60"/>
     <text class="label-s" x="100" y="117" text-anchor="middle">Deck ${id}</text>
     <circle class="spindle" cx="100" cy="100" r="3"/>
   </g></svg>`;
